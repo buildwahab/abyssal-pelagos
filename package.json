@@ -1,0 +1,37 @@
+{
+  "name": "abyssal-dive",
+  "version": "1.0.0",
+  "private": true,
+  "type": "module",
+  "description": "ABYSSAL | A playable expedition to Pelagos Trench",
+  "scripts": {
+    "build": "node tools/build.mjs",
+    "serve": "node tools/serve.mjs",
+    "start": "npm run build && npm run serve",
+    "test": "node tests/play.mjs",
+    "capture": "node tools/capture.mjs",
+    "audit": "node tools/audit.mjs",
+    "test:touch": "node tests/touch.mjs",
+    "test:route": "node tests/route.mjs",
+    "test:tour": "node tests/shot-sim.mjs",
+    "test:perf": "node tests/perf.mjs",
+    "test:graphics": "node tests/graphics.mjs",
+    "test:restore": "node tests/restore.mjs",
+    "test:compatibility": "node tests/compatibility.mjs",
+    "material": "node tools/mineral.mjs",
+    "test:entry": "node tests/entry.mjs",
+    "verify": "npm run build && node tests/verify.mjs",
+    "test:variants": "node tests/variants.mjs"
+  },
+  "dependencies": {
+    "three": "0.188.0"
+  },
+  "devDependencies": {
+    "esbuild": "0.28.2",
+    "playwright-core": "1.66.1",
+    "pngjs": "7.0.0"
+  },
+  "engines": {
+    "node": ">=20.0.0"
+  }
+}

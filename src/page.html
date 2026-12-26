@@ -1,0 +1,117 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<meta name="theme-color" content="#03131e">
+<title>ABYSSAL · Pelagos Trench</title>
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='8' fill='%23041c2a'/%3E%3Cg fill='none' stroke='%2387e6ec' stroke-width='1.7'%3E%3Cpath d='M5 23 16 4 27 23 M7 25 H25 M12 20 H20 M14 16 H18'/%3E%3C/g%3E%3C/svg%3E">
+<style>/*style*/</style>
+</head>
+<body>
+<canvas id="ocean" aria-label="Explore the Pelagos Trench by submersible"></canvas>
+<svg style="position:absolute;width:0;height:0" xmlns="http://www.w3.org/2000/svg" aria-hidden="true">
+ <defs>
+  <symbol id="wave" viewBox="0 0 32 32"><path d="M4 13A12.4 12.4 0 0 1 28 13M3 17 Q 6 14 11 17 T 20 17 T 29 17 M5 21 Q 7 19 11 21 T 20 21 T 27 21 M8 25 Q 16 30 24 25 M16 7V14 M13 11L16 14L19 11"/></symbol>
+  <symbol id="sonar" viewBox="0 0 24 24"><circle cx="12" cy="12" r="9"/><circle cx="12" cy="12" r="5"/><path d="m12 12 6-7M12 3v3M12 18v3M3 12h3M18 12h3"/></symbol>
+  <symbol id="torch" viewBox="0 0 24 24"><path d="M12 5 C 2 4 2 20 12 19 Z M15 8l6-3 M15 12h6 M15 16l6 3"/></symbol>
+  <symbol id="bearing" viewBox="0 0 24 24"><circle cx="12" cy="12" r="9"/><path d="M8 17 10 10 16 7 14 14zM10 10l4 4"/></symbol>
+  <symbol id="up" viewBox="0 0 24 24"><path d="M5 14l7-7 7 7M5 19h14"/></symbol>
+  <symbol id="bars" viewBox="0 0 24 24"><path d="M8 5v14M16 5v14" stroke-width="2.6"/></symbol>
+  <symbol id="record0" viewBox="0 0 36 36"><path d="M4 16A14 13 0 0 1 32 16 Q28 20 25 17 T18 17 T11 17 T4 16 M11 15 Q12 5 18 3 Q24 5 25 15 M9 21q1 4-2 7 M14 21q3 3 1 7l-2 5 M21 21q-2 5 0 10 M26 21q-1 4 2 6"/></symbol>
+  <symbol id="record1" viewBox="0 0 36 36"><path d="M9 13h18a6 6 0 0 1 0 12H9a6 6 0 0 1 0-12Z M9 13v12l-2 6 M27 13v12l2 6 M25 13 21 5l-3 4 M17 13V4 M13 17v4 M18 17v4 M23 17v4"/></symbol>
+  <symbol id="record2" viewBox="0 0 36 36"><path d="M3 31h30 M6 31 9 18h4l1 4 M29 31 28 15h-5l-1 5 M12 31 16 12h4l4 19 M16 8c-2-3 2-4 1-6 M21 9c-1-2 3-3 2-6 M10 14c2-2-2-3-1-6"/></symbol>
+  <symbol id="enter" viewBox="0 0 36 36"><circle cx="18" cy="18" r="16" stroke-opacity=".55" stroke-width="1"/><path d="M12 14l6 6 6-6 M12 19l6 6 6-6"/></symbol>
+  <path id="A" d="M0 58 24 1h5l24 57h-5.7L26.5 7.8 5.7 58Z M16.8 41.5l1.8-4.4h15.8l1.8 4.4Z"/>
+  <path id="S" d="M41.6 7.5 39 11.7C33.5 7.4 27.5 5 21.3 5 13.6 5 7.7 9.2 7.7 15.2 7.7 21.7 12.1 24.1 24 26.9 37.4 30.1 43.2 33.8 43.2 43.5 43.2 52.7 34.2 59 22.8 59 13.5 59 5.6 55.6 0 49.9L3.3 46C9.2 51.6 15.8 54 22.7 54 31.1 54 37.9 49.7 37.9 43.7 37.9 37.3 34.2 34.7 21.3 31.7 8.7 28.8 2.3 25.4 2.3 15.4 2.3 6.7 10.7 0 21.3 0 29.2 0 35.6 2.9 41.6 7.5Z"/>
+ </defs>
+</svg>
+<div id="progress" role="status">
+ <div class="arrival">
+   <div class="soundings"><span>Pelagos Trench</span><span>3,840 m</span></div>
+   <svg viewBox="0 0 460 150" id="soundings" aria-hidden="true">
+    <path d="M0 38H460M0 75H460M0 112H460M115 0V150M230 0V150M345 0V150" opacity=".21" stroke-dasharray="2 5"/>
+    <g id="contours"></g>
+    <path d="M230 5V83" stroke-opacity=".61" stroke-width="1" stroke-dasharray="1 6"/>
+    <circle cx="230" cy="90" r="12" class="ping"/>
+    <circle cx="230" cy="90" r="3" fill="currentColor"/>
+   </svg>
+   <div id="steps"></div>
+   <div class="stage"><svg><use href="#wave"/></svg><span id="loadText">Preparing dive</span></div>
+ </div>
+</div>
+<main id="intro" hidden>
+  <div class="header"><span></span> PELAGOS TRENCH &nbsp; / &nbsp; 3,840 M</div>
+  <h1 aria-label="ABYSSAL">
+   <svg viewBox="0 0 439 59" aria-hidden="true">
+    <use href="#A"/>
+    <path transform="translate(72)" fill-rule="evenodd" d="M0 1H23.1C33.9 1 40.9 6.7 40.9 15.4 40.9 21.7 37.4 26.3 32.1 28.4 39.8 30.1 44 35.7 44 42.3 44 51.5 36 58 23.9 58H0ZM5.2 5.8V26.5H22.7C30.4 26.5 35.6 22.5 35.6 15.9 35.6 9.5 30.6 5.8 22.6 5.8ZM5.2 31.2V53.2H23.9C33.8 53.2 38.8 48.9 38.8 42.3 38.8 35.6 33.3 31.2 23.9 31.2Z"/>
+    <path transform="translate(130)" d="M0 1H6.4L26 30.1 45.6 1H52L28.6 35V58H23.4V35Z"/>
+    <use href="#S" x="196"/><use href="#S" x="259"/>
+    <use href="#A" x="321"/>
+    <path d="M394 1h5.2v52H439v5h-45Z"/>
+   </svg>
+  </h1>
+  <button id="begin" type="button" data-action="begin"><svg><use href="#enter"/></svg> Begin dive</button>
+</main>
+<section id="pilot" hidden>
+ <div class="mission">
+  <svg><use href="#wave"/></svg>
+  <div><small>DIVE 06 <em id="count"></em></small><span id="mission"></span></div>
+ </div>
+ <div id="compass"><span id="heading"></span><div class="clip"><div id="ticks"></div></div></div>
+ <button id="pauseBtn" data-action="pause" aria-label="Pause and show controls"><kbd>ESC</kbd><svg><use href="#bars"/></svg></button>
+ <div class="readout">
+  <div><small>DEPTH</small><output id="depth"></output> m</div>
+  <div><small>SPEED</small><output id="speed"></output> m/s</div>
+ </div>
+ <button id="marker" data-action="signal" aria-label="Align with survey target">
+  <span class="reticle"><i></i><svg viewBox="-14 -14 28 28"><circle id="arc" r="12" pathLength="1" stroke-dasharray="1" stroke-dashoffset="1"/></svg></span>
+  <svg id="leader" viewBox="0 0 100 40" preserveAspectRatio="none"><path d="M0 40 H61 L100 0" vector-effect="non-scaling-stroke"/></svg>
+  <span id="tag"><span id="object"></span><small id="meters"></small></span>
+ </button>
+ <div id="notice" role="status" hidden><strong id="announce"></strong><span id="detail"></span></div>
+ <div id="hint"><div><span id="hintKeys"><kbd id="hotkey"></kbd><em id="mobileKey"></em></span><span id="prompt"></span></div>
+  <small id="learn">W S &nbsp; Thrust &nbsp; · &nbsp; A D &nbsp; Turn &nbsp; · &nbsp; R F &nbsp; Rise / dive</small>
+ </div>
+ <div id="toolbar">
+  <button id="guide" data-action="guide" aria-label="Align with next signal"><svg><use href="#bearing"/></svg><kbd>G</kbd><span id="aimText"></span></button>
+  <button id="lamps" data-action="lamps" aria-label="Toggle lights"><svg><use href="#torch"/></svg><kbd>L</kbd><span id="lightText"></span></button>
+  <button id="scan" data-action="scan" aria-label="Scan or ping"><svg><use href="#sonar"/></svg><kbd>SPACE</kbd><span id="scanText"></span></button>
+ </div>
+ <div id="stick" aria-label="Pilot stick"><i id="knob"></i></div>
+ <div id="lift"><button data-hold="KeyR" aria-label="Rise"><svg><use href="#up"/></svg></button><button data-hold="KeyF" aria-label="Dive"><svg><use href="#up"/></svg></button></div>
+</section>
+<section id="pause" class="modal" hidden>
+ <article>
+  <div class="header"><span></span> PELAGOS TRENCH &nbsp; / &nbsp; DIVE 06</div>
+  <h2>Dive paused</h2>
+  <p>Scan three discoveries and return to the buoy. Keep the station lit to recover its log.</p>
+  <dl class="desktop">
+   <dt>W / S</dt><dd>Thrust / reverse</dd><dt>A / D</dt><dd>Turn</dd>
+   <dt>R / F</dt><dd>Rise / dive</dd><dt>Q / E</dt><dd>Move sideways</dd>
+   <dt>Drag</dt><dd>Steer and look</dd><dt>Shift</dt><dd>Boost thrust</dd>
+   <dt>Space</dt><dd>Scan / ping</dd><dt>L</dt><dd>Toggle lights</dd>
+   <dt>G</dt><dd>Align to target</dd><dt>H</dt><dd>Hide instruments</dd>
+  </dl>
+  <p class="touch">Push the stick up or down for thrust, or sideways to steer. Use the arrows for depth. Tap Align to follow the bearing, then push forward.</p>
+  <div class="row prefs">
+   <button data-action="quality">Quality <em id="qualityName">Auto</em></button>
+   <button data-action="sound" id="sound" aria-pressed="false" aria-keyshortcuts="M">Sound <em>Off</em></button>
+   <button data-action="fullscreen">Fullscreen</button>
+  </div>
+  <div class="row"><button data-action="pause" class="primary">Resume</button><button data-action="back">End dive</button></div>
+ </article>
+</section>
+<section id="complete" class="modal" hidden>
+ <article>
+  <div class="header"><span></span> DIVE 06 &nbsp; / &nbsp; <span id="summary"></span></div>
+  <h2>Survey complete</h2>
+  <p>Nursery mapped. Three survey records aboard.</p>
+  <ol id="log"></ol>
+  <div class="row"><button data-action="free" class="primary">Free dive</button><button data-action="restart">Dive again</button></div>
+ </article>
+</section>
+<!--licenses-->
+<script>/*code*/</script>
+</body></html>
