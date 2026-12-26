@@ -1,6 +1,6 @@
 # ABYSSAL
 
-[Play ABYSSAL — Pelagos in your browser](https://abyssal-pelagos.vercel.app/)
+[Play ABYSSAL — Pelagos](https://abyssal-pelagos.vercel.app/) · [Watch or download the gameplay MP4 with sound](https://abyssal-pelagos.vercel.app/ABYSSAL-Gameplay-Sound.mp4)
 
 **A short, playable expedition to the fictional Pelagos Trench.**
 
@@ -82,7 +82,13 @@ Test screenshots and JSON go to `test-output/`. Individual browser checks use a 
 | `npm run test:variants` | 120 guided timings, 16 unassisted runs at eight simulated refresh rates and 360 seeded detours |
 | `npm run test:perf` | Startup and WebGL timings in the selected browser |
 
-## Record the same dive locally
+## Gameplay recording
+
+The [24.7-second recording](dist/ABYSSAL-Gameplay-Sound.mp4) follows a scripted set of pilot inputs through all three discoveries and recovery. The 1920 × 1080 video contains 741 consecutive browser frames at 30 fps. The optional stereo effects come from the game's own Web Audio output, captured in a synchronized replay with M enabled. All 741 frame states matched across 20 checks per frame. The largest difference between a recorded cue and its visible event was 27.3 ms.
+
+The MP4 is a separate download. The game never loads it. To check the download, compare its 43,905,036 bytes and SHA-256 digest with `6af3121cd01998b51b6a4b573f5f4b092142698a90fa004166c36ba4a894ca0e`.
+
+## Record the same dive locally without audio
 
 Install Chromium or Chrome and put FFmpeg with libx264 and ffprobe on PATH. Leave space for a few gigabytes of temporary frames. Run the following after building.
 
